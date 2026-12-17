@@ -6,9 +6,9 @@ import pandas as pd
 import plotly.express as px
 import streamlit as st
 
-st.set_page_config(page_title="Дашборд Gapminder", page_icon="🌍", layout="wide")
+st.set_page_config(page_title="Дашборд Gapminder", page_icon=":material/public:", layout="wide")
 
-TEMPLATE = "plotly_white"
+TEMPLATE = None  # оформление графиков берётся из темы Streamlit (.streamlit/config.toml)
 LABELS = {
     "gdpPercap": "ВВП на душу населения, $",
     "lifeExp": "Продолжительность жизни, лет",
@@ -37,7 +37,8 @@ with st.sidebar:
         "ВВП на душу населения, $", gdp_min, gdp_max, (gdp_min, gdp_max), step=100.0, format="%.0f"
     )
 
-st.title("🌍 Дашборд: развитие стран мира")
+st.caption("Практическая работа 4 · Визуализация данных")
+st.title("Развитие стран мира, 1952–2007")
 
 
 def apply_filters(frame: pd.DataFrame) -> pd.DataFrame:
@@ -150,7 +151,7 @@ with tabs[4]:
 with tabs[5]:
     fig = px.choropleth(
         data, locations="iso_alpha", color="lifeExp", hover_name="country",
-        color_continuous_scale="Viridis", labels=LABELS, template=TEMPLATE,
+        color_continuous_scale="Blues", labels=LABELS, template=TEMPLATE,
         title=f"Продолжительность жизни по странам, {year}",
     )
     st.plotly_chart(fig)
